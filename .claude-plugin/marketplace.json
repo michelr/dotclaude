@@ -24,6 +24,12 @@
       "description": "Warns 5 minutes before a Google Calendar meeting with a band, a toast and a native notification",
       "source": "./plugins/meeting-reminder",
       "category": "productivity"
+    },
+    {
+      "name": "command-card",
+      "description": "Shows the command in an approval question in a colour-coded box above the dialog",
+      "source": "./plugins/command-card",
+      "category": "productivity"
     }
   ]
 }

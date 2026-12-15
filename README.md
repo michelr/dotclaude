@@ -9,6 +9,7 @@ My Claude Code setup in one place: mods, skills and plugins, published as a plug
 | [`plugins/query-table`](plugins/query-table) | Mod: draws BigQuery MCP, `bq query` and `dbt show` results as colored tables |
 | [`plugins/gcp-reauth`](plugins/gcp-reauth) | Mod: flags expired Google Cloud credentials with the login command to run |
 | [`plugins/meeting-reminder`](plugins/meeting-reminder) | Mod: warns 5 minutes before a Google Calendar meeting with a band, toast and notification |
+| [`plugins/command-card`](plugins/command-card) | Mod: shows the command in an approval question in a colour-coded box above the dialog |
 | [`config/ccstatusline.json`](config/ccstatusline.json) | Status line: [ccstatusline](https://github.com/sirmalloc/ccstatusline) layout with model, usage, branch, skills, effort, context, cost and cache hit rate |
 
 ## Install
