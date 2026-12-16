@@ -8,7 +8,7 @@ export const parse = (text: string): Ask | null => {
   const before = text.slice(0, m.index).trim().replace(/:$/, '.')
   const after = text.slice(m.index + m[0].length).trim().replace(/^[?.:]\s*/, '')
   const question = [before, after, 'Run the command above?'].filter(Boolean).join('\n\n')
-  return { command: (m[1] ?? m[2]).trim(), question }
+  return { command: (m[1] ?? m[2] ?? '').trim(), question }
 }
 
 export type Kind = 'program' | 'word' | 'flag' | 'value' | 'string' | 'operator' | 'space'
