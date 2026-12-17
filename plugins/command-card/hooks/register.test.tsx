@@ -43,3 +43,14 @@ test('a markdown fence is drawn as a draft', async $ => {
   expect(await ui.find({ text: '📝 Draft' })).toBeDefined()
   await ui.unmount()
 })
+
+test('a typed prompt is drawn on a gray band', async $ => {
+  const ui = await $.ui.mount({
+    plugin: 'command-card',
+    surface: 'terminal',
+    component: 'UserMessage',
+    props: { text: 'whats left', origin: { kind: 'composer' }, isExpanded: true },
+  })
+  expect(await ui.find({ key: 'prompt-band' })).toBeDefined()
+  await ui.unmount()
+})

@@ -32,6 +32,16 @@ const card = (ui: { Box: any; Text: any }, title: string, command: string) => {
 }
 
 export const register: Register = on => {
+  on('ui.render', { component: 'UserMessage' }, async ($, e, next) => {
+    if (e.props.origin.kind !== 'composer') return next(e)
+    const { Box } = $.ui.resolve(e)
+    return (
+      <Box key="prompt-band" backgroundColor="userMessageBackground" paddingX={1} paddingY={1} marginY={1}>
+        {await next(e)}
+      </Box>
+    )
+  })
+
   on('ui.render', { component: 'Ask' }, async ($, e, next) => {
     const command = e.props.tool === 'Bash' ? (e.props.input as { command?: string }).command : undefined
     if (!command) return next(e)
