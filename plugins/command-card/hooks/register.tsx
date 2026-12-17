@@ -75,9 +75,9 @@ export const register: Register = on => {
     if (!split) return next(e)
     const { Box, Text } = $.ui.resolve(e)
     return (
-      <Box flexDirection="column" gap={1}>
+      <Box flexDirection="column">
         {split.body ? await next({ ...e, props: { ...e.props, text: split.body } }) : null}
-        <Box backgroundColor="yellow" paddingX={1}>
+        <Box backgroundColor="#d6a23a" paddingX={1} marginTop={split.body ? 1 : 0}>
           <Text color="black" bold>{`❓ ${split.question}`}</Text>
         </Box>
       </Box>
