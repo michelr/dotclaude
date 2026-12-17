@@ -38,3 +38,13 @@ export const tokenize = (command: string): Token[] => {
     return { kind, text }
   })
 }
+
+export const splitQuestion = (text: string): { body: string; question: string } | null => {
+  const paragraphs = text.trimEnd().split(/\n\s*\n/)
+  const last = paragraphs.at(-1)?.trim() ?? ''
+  if (!last.endsWith('?') || last.includes('```') || /^\s{4}|^[-*#>|]/m.test(last)) return null
+  return { body: paragraphs.slice(0, -1).join('\n\n'), question: last }
+}
+
+export const isDraft = (language: string, source: string) =>
+  ['markdown', 'md'].includes(language) || (language === '' && /^#{1,3} \S/m.test(source))

@@ -21,3 +21,25 @@ test('other tools are left alone', async $ => {
   expect(await ui.find({ text: '⚡ Bash · command' })).toBeUndefined()
   await ui.unmount()
 })
+
+test('a closing question gets its own box', async $ => {
+  const ui = await $.ui.mount({
+    plugin: 'command-card',
+    surface: 'terminal',
+    component: 'AssistantMessage',
+    props: { text: 'Plan.\n\nShould I open the PR?', isFirstOfReply: true },
+  })
+  expect(await ui.find({ text: '❓' })).toBeDefined()
+  await ui.unmount()
+})
+
+test('a markdown fence is drawn as a draft', async $ => {
+  const ui = await $.ui.mount({
+    plugin: 'command-card',
+    surface: 'terminal',
+    component: 'CodeBlock',
+    props: { language: 'markdown', source: '## Summary\n- a', isClosed: true },
+  })
+  expect(await ui.find({ text: '📝 Draft' })).toBeDefined()
+  await ui.unmount()
+})

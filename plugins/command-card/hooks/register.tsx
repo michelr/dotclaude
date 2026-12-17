@@ -1,5 +1,5 @@
 import type { Register } from 'claude-code'
-import { parse, tokenize, type Kind } from './parse'
+import { isDraft, parse, splitQuestion, tokenize, type Kind } from './parse'
 
 type Question = { question: string; header?: string }
 
@@ -41,6 +41,35 @@ export const register: Register = on => {
       <Box flexDirection="column">
         {card(ui, 'Bash · command', command)}
         {await next(e)}
+      </Box>
+    )
+  })
+
+  on('ui.render', { component: 'CodeBlock' }, async ($, e, next) => {
+    if (!e.props.isClosed || !isDraft(e.props.language, e.props.source)) return next(e)
+    const { Box, Text, Markdown } = $.ui.resolve(e)
+    return (
+      <Box flexDirection="column">
+        <Text color="blue" bold>
+          📝 Draft
+        </Text>
+        <Box borderStyle="round" borderColor="blue" paddingX={1}>
+          <Markdown text={e.props.source} />
+        </Box>
+      </Box>
+    )
+  })
+
+  on('ui.render', { component: 'AssistantMessage' }, async ($, e, next) => {
+    const split = e.props.isSummary ? null : splitQuestion(e.props.text)
+    if (!split) return next(e)
+    const { Box, Markdown } = $.ui.resolve(e)
+    return (
+      <Box flexDirection="column" gap={1}>
+        {split.body ? await next({ ...e, props: { ...e.props, text: split.body } }) : null}
+        <Box borderStyle="double" borderColor="yellow" paddingX={1}>
+          <Markdown text={`❓ **${split.question}**`} />
+        </Box>
       </Box>
     )
   })
