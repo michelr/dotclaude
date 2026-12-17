@@ -2,7 +2,7 @@
 
 Makes approval questions easier to read. When Claude asks you a question (AskUserQuestion) whose text holds a command, in backticks or on its own line indented four spaces, this mod lifts the command out and draws it above the dialog in a rounded yellow box, colour coded: program in bold cyan, flags in yellow, their values and quoted strings in green, operators (`&&`, `|`, `;`, `>`) in bold magenta. The dialog keeps the context and the effect and ends with "Run the command above?". Questions without a command are drawn as usual. Bash permission prompts get the same colour-coded command card above them.
 
-In Claude's replies, a closing question (the last paragraph, ending in `?`) is drawn in a double yellow box, and a draft to post (a `markdown`/`md` fence, or a bare fence with `#` headings, such as a PR description) is drawn as rendered markdown in a rounded blue box headed "📝 Draft". Your own typed prompts are drawn on a gray band with a blank line of padding above and below, like Codex.
+In Claude's replies, a closing question (the last paragraph, ending in `?`) is drawn in a double yellow box, and a draft to post (a `markdown`/`md` fence, or a bare fence with `#` headings, such as a PR description) is drawn as rendered markdown in a rounded blue box headed "📝 Draft". Your own typed prompts are drawn on a bluish-gray band, like Codex.
 
 ## Install
 

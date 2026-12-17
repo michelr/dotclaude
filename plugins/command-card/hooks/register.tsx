@@ -36,7 +36,7 @@ export const register: Register = on => {
     if (e.props.origin.kind !== 'composer') return next(e)
     const { Box } = $.ui.resolve(e)
     return (
-      <Box key="prompt-band" backgroundColor="userMessageBackground" paddingX={1} paddingY={1} marginY={1}>
+      <Box key="prompt-band" backgroundColor="#3a3f4b" paddingX={1} paddingBottom={1} marginTop={1}>
         {await next(e)}
       </Box>
     )
