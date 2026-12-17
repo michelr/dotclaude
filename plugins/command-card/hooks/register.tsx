@@ -73,12 +73,12 @@ export const register: Register = on => {
   on('ui.render', { component: 'AssistantMessage' }, async ($, e, next) => {
     const split = e.props.isSummary ? null : splitQuestion(e.props.text)
     if (!split) return next(e)
-    const { Box, Markdown } = $.ui.resolve(e)
+    const { Box, Text } = $.ui.resolve(e)
     return (
       <Box flexDirection="column" gap={1}>
         {split.body ? await next({ ...e, props: { ...e.props, text: split.body } }) : null}
-        <Box borderStyle="double" borderColor="yellow" paddingX={1}>
-          <Markdown text={`❓ **${split.question}**`} />
+        <Box backgroundColor="yellow" paddingX={1}>
+          <Text color="black" bold>{`❓ ${split.question}`}</Text>
         </Box>
       </Box>
     )
