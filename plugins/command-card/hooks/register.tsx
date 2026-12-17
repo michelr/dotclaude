@@ -63,7 +63,7 @@ export const register: Register = on => {
         <Text color="blue" bold>
           📝 Draft
         </Text>
-        <Box borderStyle="round" borderColor="blue" paddingX={1}>
+        <Box borderStyle="round" borderColor="blue" backgroundColor="#252a34" paddingX={1}>
           <Markdown text={e.props.source} />
         </Box>
       </Box>
@@ -77,8 +77,9 @@ export const register: Register = on => {
     return (
       <Box flexDirection="column">
         {split.body ? await next({ ...e, props: { ...e.props, text: split.body } }) : null}
-        <Box backgroundColor="#d6a23a" paddingX={1} marginTop={split.body ? 1 : 0}>
-          <Text color="black" bold>{`❓ ${split.question}`}</Text>
+        {split.body ? <Text> </Text> : null}
+        <Box backgroundColor="#d6a23a" paddingX={2} paddingY={1}>
+          <Text color="black">{`❓ ${split.question}`}</Text>
         </Box>
       </Box>
     )
