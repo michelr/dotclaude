@@ -52,5 +52,39 @@ test('a typed prompt is drawn on a gray band', async $ => {
     props: { text: 'whats left', origin: { kind: 'composer' }, isExpanded: true },
   })
   expect(await ui.find({ key: 'prompt-band' })).toBeDefined()
+  expect(await ui.find({ text: /whats left/ })).toBeDefined()
+  await ui.unmount()
+})
+
+test('a failed tool call is drawn on a red band', async $ => {
+  const ui = await $.ui.mount({
+    plugin: 'command-card',
+    surface: 'terminal',
+    component: 'ToolUse',
+    props: { tool_use_id: 't3', tool: 'Bash', input: { command: 'false' }, isRunning: false, isErrored: true, isInterrupted: false },
+  })
+  expect(await ui.find({ key: 'tool-error' })).toBeDefined()
+  await ui.unmount()
+})
+
+test('the turn duration line sits at the right edge', async $ => {
+  const ui = await $.ui.mount({
+    plugin: 'command-card',
+    surface: 'terminal',
+    component: 'TurnDuration',
+    props: { word: 'Baked', durationMs: 3000 },
+  })
+  expect(await ui.find({ key: 'turn-duration' })).toBeDefined()
+  await ui.unmount()
+})
+
+test('a closing caveat gets a dim box', async $ => {
+  const ui = await $.ui.mount({
+    plugin: 'command-card',
+    surface: 'terminal',
+    component: 'AssistantMessage',
+    props: { text: 'Done.\n\nI haven\'t checked CI.', isFirstOfReply: true },
+  })
+  expect(await ui.find({ text: /I haven't checked CI/ })).toBeDefined()
   await ui.unmount()
 })

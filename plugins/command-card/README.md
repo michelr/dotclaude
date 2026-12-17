@@ -4,6 +4,8 @@ Makes approval questions easier to read. When Claude asks you a question (AskUse
 
 In Claude's replies, a closing question (the last paragraph, ending in `?`) is drawn in black on a padded gold band, like the status line's Sesh and Ctx, and a draft to post (a `markdown`/`md` fence, or a bare fence with `#` headings, such as a PR description) is drawn as rendered markdown in a rounded blue box on a faint background, headed "📝 Draft". Your own typed prompts are drawn on a bluish-gray band, like Codex.
 
+In replies, GitHub PR, issue and commit links, Linear issue links and Slack message links are shortened to `PR #787`, `4e946b4`, `DATA-4619` or `Slack message`, still clickable. A last paragraph that says what wasn't checked ("I haven't…", "Not verified…") is drawn dim in a gray box. A failed tool call sits on a faint red band, and the turn-duration line is pushed to the right edge.
+
 ## Install
 
 ```

@@ -1,5 +1,5 @@
 import { expect, test } from 'claude-code/testing'
-import { isDraft, parse, splitQuestion, tokenize } from './parse'
+import { isDraft, parse, shortenLinks, splitCaveat, splitQuestion, tokenize } from './parse'
 
 test('pulls a backticked command out of the question', () => {
   const ask = parse('PR merged. Run this from master: `uv run dbt run --target prod_bq`? It creates X and nothing else.')
@@ -33,4 +33,20 @@ test('markdown fences and bare fences with headings are drafts', () => {
   expect(isDraft('', '## Summary\n- a')).toBe(true)
   expect(isDraft('', 'ls -la')).toBe(false)
   expect(isDraft('python', '# comment')).toBe(false)
+})
+
+test('shortens PR, commit, Linear and Slack links', () => {
+  expect(shortenLinks('See https://github.com/o/r/pull/787.')).toBe('See [PR #787](https://github.com/o/r/pull/787).')
+  expect(shortenLinks('https://github.com/o/r/pull/2149#discussion_r1')).toBe('[PR #2149](https://github.com/o/r/pull/2149#discussion_r1)')
+  expect(shortenLinks('https://github.com/o/r/commit/4e946b4abc')).toBe('[4e946b4](https://github.com/o/r/commit/4e946b4abc)')
+  expect(shortenLinks('https://linear.app/x/issue/DATA-4619/add-dim')).toBe('[DATA-4619](https://linear.app/x/issue/DATA-4619/add-dim)')
+  expect(shortenLinks('https://x.slack.com/archives/C0/p1')).toBe('[Slack message](https://x.slack.com/archives/C0/p1)')
+  expect(shortenLinks('[PR](https://github.com/o/r/pull/1) and `https://github.com/o/r/pull/2`')).toBe('[PR](https://github.com/o/r/pull/1) and `https://github.com/o/r/pull/2`')
+  expect(shortenLinks('https://example.com/a')).toBe('https://example.com/a')
+})
+
+test('splits off a closing caveat paragraph', () => {
+  expect(splitCaveat('Done.\n\nI haven\'t checked `pr-risk` yet.')).toEqual({ body: 'Done.', caveat: "I haven't checked pr-risk yet." })
+  expect(splitCaveat('I haven\'t checked it.')).toBeNull()
+  expect(splitCaveat('Done.\n\nAll good.')).toBeNull()
 })
